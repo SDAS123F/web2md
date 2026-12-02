@@ -59,7 +59,11 @@ def html_to_article(html: str, url: str = "") -> Article:
         f'saved_at: "{date.today().isoformat()}"\n'
         "---\n\n"
     )
-    full_markdown = f"{front_matter}# {title}\n\n{clean_body}\n"
+        # 如果正文开头已经包含同名一级标题，就不重复拼接
+    if clean_body.startswith(f"# {title}"):
+        full_markdown = f"{front_matter}{clean_body}\n"
+    else:
+        full_markdown = f"{front_matter}# {title}\n\n{clean_body}\n"
     return Article(title=title, url=url, markdown=full_markdown)
 
 
